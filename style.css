@@ -736,42 +736,75 @@ p, li, blockquote {
   pointer-events: none;
 }
 
-.supports-inner {
+.supports-layout {
   max-width: var(--container);
   margin: 0 auto;
-  text-align: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(48px, 8vw, 100px);
+  align-items: center;
   position: relative;
   z-index: 1;
 }
 
-.supports-inner .section-label {
-  margin-bottom: 52px;
+.supports-image {
+  width: 100%;
+  height: clamp(420px, 55vw, 640px);
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+  display: block;
+}
+
+.supports-content .section-label {
+  margin-bottom: 40px;
 }
 
 .supports-grid {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  justify-content: center;
+  justify-content: flex-start;
+}
+
+/* ---- breathing animation ---- */
+@keyframes tagBreathe {
+  0%, 100% { transform: scale(1);    border-color: rgba(182, 166, 133, 0.28); color: rgba(237, 233, 226, 0.62); }
+  50%       { transform: scale(1.04); border-color: rgba(182, 166, 133, 0.62); color: rgba(237, 233, 226, 0.9);  }
 }
 
 .support-tag {
   padding: 11px 24px;
   border-radius: 100px;
-  border: 1px solid rgba(182, 166, 133, 0.3);
+  border: 1px solid rgba(182, 166, 133, 0.28);
   font-family: var(--font-body);
   font-size: 0.8rem;
   font-weight: 300;
   letter-spacing: 0.04em;
-  color: rgba(237, 233, 226, 0.65);
-  transition: border-color 0.4s ease, color 0.4s ease;
+  color: rgba(237, 233, 226, 0.62);
+  animation: tagBreathe 4s ease-in-out infinite;
   cursor: default;
 }
 
 .support-tag:hover {
   border-color: var(--earth-red);
   color: var(--bg);
+  animation-play-state: paused;
 }
+
+/* staggered timing so each pill breathes at its own pace */
+.support-tag:nth-child(1)  { animation-duration: 4.0s; animation-delay:  0.0s; }
+.support-tag:nth-child(2)  { animation-duration: 3.7s; animation-delay:  0.5s; }
+.support-tag:nth-child(3)  { animation-duration: 4.4s; animation-delay:  1.0s; }
+.support-tag:nth-child(4)  { animation-duration: 3.9s; animation-delay:  1.6s; }
+.support-tag:nth-child(5)  { animation-duration: 4.7s; animation-delay:  0.3s; }
+.support-tag:nth-child(6)  { animation-duration: 3.5s; animation-delay:  2.1s; }
+.support-tag:nth-child(7)  { animation-duration: 4.2s; animation-delay:  0.8s; }
+.support-tag:nth-child(8)  { animation-duration: 3.8s; animation-delay:  1.3s; }
+.support-tag:nth-child(9)  { animation-duration: 4.5s; animation-delay:  2.4s; }
+.support-tag:nth-child(10) { animation-duration: 3.6s; animation-delay:  0.6s; }
+.support-tag:nth-child(11) { animation-duration: 4.1s; animation-delay:  1.8s; }
+.support-tag:nth-child(12) { animation-duration: 3.4s; animation-delay:  0.9s; }
 
 /* ----------------------------------------
    SESSIONS
@@ -1516,6 +1549,19 @@ p, li, blockquote {
   .practice-item {
     border-right: none;
     border-left: none;
+  }
+
+  .supports-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .supports-image {
+    height: 340px;
+  }
+
+  .supports-grid {
+    justify-content: flex-start;
   }
 
   .sessions-inner {
