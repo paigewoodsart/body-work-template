@@ -412,8 +412,8 @@ p, li, blockquote {
 }
 
 @keyframes kenBurns {
-  from { transform: scale(1); }
-  to   { transform: scale(1.08); }
+  from { transform: scale(1.08) translateX(-5%); }
+  to   { transform: scale(1.26) translateX(5%);  }
 }
 
 .hero-image {
@@ -422,7 +422,7 @@ p, li, blockquote {
   object-fit: cover;
   object-position: center 30%;
   will-change: transform;
-  animation: kenBurns 26s ease-in-out infinite alternate;
+  animation: kenBurns 22s ease-in-out infinite alternate;
   transform-origin: center center;
 }
 
@@ -1504,6 +1504,11 @@ p, li, blockquote {
    RESPONSIVE
    ---------------------------------------- */
 @media (max-width: 768px) {
+  /* tighten global section padding on mobile */
+  :root {
+    --pad-section: clamp(52px, 10vw, 72px);
+  }
+
   .nav-links,
   .nav-cta {
     display: none;
@@ -1513,9 +1518,10 @@ p, li, blockquote {
     display: flex;
   }
 
+  /* About */
   .about-inner {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 28px;
   }
 
   .about-image-wrap {
@@ -1523,22 +1529,102 @@ p, li, blockquote {
   }
 
   .about-image {
-    height: 380px;
+    height: 320px;
     object-position: center 15%;
   }
 
-  .image-break,
-  .testimonials {
+  /* Atmospheric breaks — shorter on mobile */
+  .image-break {
+    height: 200px;
     background-attachment: scroll;
   }
 
+  /* Testimonials — drop photo (duplicates image-break above), solid bg + cream text */
+  .testimonials {
+    background-image: none;
+    background-color: var(--espresso);
+  }
+
+  .testimonials-title {
+    color: var(--bg);
+  }
+
+  .testimonials-header .section-label {
+    color: rgba(182, 166, 133, 0.65);
+  }
+
+  .testimonial p {
+    color: rgba(237, 233, 226, 0.78);
+  }
+
+  .testimonial::before {
+    color: var(--sand);
+  }
+
+  .testimonial {
+    border-top-color: rgba(237, 233, 226, 0.1);
+  }
+
+  /* Modalities — image fills top, text overlaid at bottom */
   .practice-header {
-    grid-template-columns: 1fr;
-    gap: 32px;
+    display: block;
+    position: relative;
+    min-height: 340px;
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+
+  .practice-header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(49, 40, 35, 0.04) 0%,
+      rgba(49, 40, 35, 0.68) 58%
+    );
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .practice-header-image {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
   }
 
   .practice-header-image img {
-    height: 280px;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: 0;
+  }
+
+  .practice-header-text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0 var(--pad-x) 32px;
+    z-index: 2;
+  }
+
+  .practice-header-text .section-label {
+    color: rgba(237, 233, 226, 0.65);
+    text-shadow: 0 1px 8px rgba(49, 40, 35, 0.5);
+  }
+
+  .practice-header-text .section-title {
+    color: var(--bg);
+    text-shadow: 0 2px 14px rgba(49, 40, 35, 0.45);
+    margin-bottom: 10px;
+  }
+
+  .practice-header-text .practice-intro {
+    color: rgba(237, 233, 226, 0.78);
+    text-shadow: 0 1px 8px rgba(49, 40, 35, 0.45);
+    font-style: italic;
   }
 
   .practice-grid {
@@ -1551,57 +1637,61 @@ p, li, blockquote {
     border-left: none;
   }
 
+  /* Supports — hide photo, dark bg */
+  .supports {
+    background: #312823;
+  }
+
   .supports-layout {
     grid-template-columns: 1fr;
-    gap: 40px;
   }
 
-  .supports-image {
-    height: 340px;
+  .supports-image-wrap {
+    display: none;
   }
 
-  .supports-grid {
-    justify-content: flex-start;
+  .supports-content .section-label {
+    margin-bottom: 24px;
   }
 
+  /* Sessions — hide decorative text image */
   .sessions-inner {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 36px;
   }
 
-  .sessions-text-image img {
-    height: 200px;
+  .sessions-text-image {
+    display: none;
   }
 
+  /* Process */
   .process-layout {
     grid-template-columns: 1fr;
     min-height: auto;
   }
 
   .process-image-col {
-    height: 320px;
+    height: 220px;
   }
 
   .process-content-col {
-    padding: clamp(48px, 8vw, 80px) var(--pad-x);
+    padding: 48px var(--pad-x);
   }
 
+  /* Testimonials */
   .testimonials-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 28px;
   }
 
+  /* Contact — hide photo, form only */
   .contact-inner {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 0;
   }
 
   .contact-image-wrap {
-    order: -1;
-  }
-
-  .contact-image {
-    height: 340px;
+    display: none;
   }
 }
 
