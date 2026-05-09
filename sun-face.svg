@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" opacity="0.6">
+  <defs>
+    <!-- Long pointed ray -->
+    <path id="rl" fill="#F5F2EC" d="M 200,15 L 207,88 L 200,125 L 193,88 Z"/>
+    <!-- Short curved/wavy ray -->
+    <path id="rs" fill="#F5F2EC" d="M 200,46 C 213,65 189,85 200,118 C 211,85 187,65 200,46 Z"/>
+  </defs>
+
+  <!-- 16 long rays at 22.5° intervals -->
+  <use href="#rl" transform="rotate(0 200 200)"/>
+  <use href="#rl" transform="rotate(22.5 200 200)"/>
+  <use href="#rl" transform="rotate(45 200 200)"/>
+  <use href="#rl" transform="rotate(67.5 200 200)"/>
+  <use href="#rl" transform="rotate(90 200 200)"/>
+  <use href="#rl" transform="rotate(112.5 200 200)"/>
+  <use href="#rl" transform="rotate(135 200 200)"/>
+  <use href="#rl" transform="rotate(157.5 200 200)"/>
+  <use href="#rl" transform="rotate(180 200 200)"/>
+  <use href="#rl" transform="rotate(202.5 200 200)"/>
+  <use href="#rl" transform="rotate(225 200 200)"/>
+  <use href="#rl" transform="rotate(247.5 200 200)"/>
+  <use href="#rl" transform="rotate(270 200 200)"/>
+  <use href="#rl" transform="rotate(292.5 200 200)"/>
+  <use href="#rl" transform="rotate(315 200 200)"/>
+  <use href="#rl" transform="rotate(337.5 200 200)"/>
+
+  <!-- 16 short wavy rays offset 11.25° -->
+  <use href="#rs" transform="rotate(11.25 200 200)"/>
+  <use href="#rs" transform="rotate(33.75 200 200)"/>
+  <use href="#rs" transform="rotate(56.25 200 200)"/>
+  <use href="#rs" transform="rotate(78.75 200 200)"/>
+  <use href="#rs" transform="rotate(101.25 200 200)"/>
+  <use href="#rs" transform="rotate(123.75 200 200)"/>
+  <use href="#rs" transform="rotate(146.25 200 200)"/>
+  <use href="#rs" transform="rotate(168.75 200 200)"/>
+  <use href="#rs" transform="rotate(191.25 200 200)"/>
+  <use href="#rs" transform="rotate(213.75 200 200)"/>
+  <use href="#rs" transform="rotate(236.25 200 200)"/>
+  <use href="#rs" transform="rotate(258.75 200 200)"/>
+  <use href="#rs" transform="rotate(281.25 200 200)"/>
+  <use href="#rs" transform="rotate(303.75 200 200)"/>
+  <use href="#rs" transform="rotate(326.25 200 200)"/>
+  <use href="#rs" transform="rotate(348.75 200 200)"/>
+
+  <circle cx="200" cy="200" r="75" fill="#F5F2EC"/>
+</svg>
